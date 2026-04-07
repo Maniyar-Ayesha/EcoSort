@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>EcoSort - Smart Waste Segregation</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  margin: 0;
+  padding: 20px;
+  background: linear-gradient(135deg, #5f72bd, #9b23ea);
+  color: #fff;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(15px);
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.status {
+  margin-top: 10px;
+  font-weight: 500;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #00f5a0, #00d9f5);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+input[type="file"] {
+  margin-top: 10px;
+  color: white;
+}
+
+img {
+  width: 100%;
+  margin-top: 10px;
+  border-radius: 10px;
+}
+
+.bio { color: #2ecc71; }
+.nonbio { color: #ff6b6b; }
+
+/* Bin */
+.bin {
+  background: rgba(255,255,255,0.3);
+  height: 20px;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-top: 5px;
+}
+
+.fill {
+  height: 100%;
+  width: 0%;
+  transition: width 1s ease-in-out;
+}
+
+.bio-fill { background: #2ecc71; }
+.nonbio-fill { background: #ff6b6b; }
+
+/* Extra UI */
+.live {
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+.footer {
+  text-align: center;
+  margin-top: 30px;
+  opacity: 0.8;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>♻ Smart Waste Segregation System</h1>
+
+<div class="container">
+
+  <!-- MODULE 1 -->
+
+  <div class="card">
+    <h3>🛞 Module 1: Rolling Tray</h3>
+    <p class="status">Tray is active and waiting for waste...</p>
+    <p class="live">Status: <span id="trayStatus">Idle</span></p>
+  </div>
+
+  <!-- MODULE 2 -->
+
+  <div class="card">
+    <h3>🖼 Module 2: Image Processing</h3>
+
+```
+<input type="file" id="imageInput">
+<img id="preview">
+
+<button onclick="detectWaste()">Analyze Waste</button>
+<p id="result" class="status"></p>
+```
+
+  </div>
+
+  <!-- MODULE 3 -->
+
+  <div class="card">
+    <h3>⚠ Module 3: User Alert</h3>
+    <p id="alertMsg" class="status">No detection yet</p>
+  </div>
+
+  <!-- MODULE 4 -->
+
+  <div class="card">
+    <h3>🗑 Module 4: Bin Filling</h3>
+
+```
+<p>Biodegradable Bin</p>
+<div class="bin">
+  <div id="bioFill" class="fill bio-fill"></div>
+</div>
+
+<p style="margin-top:10px;">Non-Biodegradable Bin</p>
+<div class="bin">
+  <div id="nonBioFill" class="fill nonbio-fill"></div>
+</div>
+```
+
+  </div>
+
+</div>
+
+<div class="footer">
+Capstone Project | EcoSort (Hardware + Web Integration)
+</div>
+
+<script>
+// Image preview
+const imageInput = document.getElementById("imageInput");
+const preview = document.getElementById("preview");
+
+imageInput.addEventListener("change", () => {
+  const file = imageInput.files[0];
+  if (file) {
+    preview.src = URL.createObjectURL(file);
+  }
+});
+
+// Detection logic
+function detectWaste() {
+
+  const trayStatus = document.getElementById("trayStatus");
+  trayStatus.textContent = "Processing...";
+
+  const result = document.getElementById("result");
+  const alertMsg = document.getElementById("alertMsg");
+  const bioFill = document.getElementById("bioFill");
+  const nonBioFill = document.getElementById("nonBioFill");
+
+  // Reset
+  bioFill.style.width = "0%";
+  nonBioFill.style.width = "0%";
+
+  // Simulated detection
+  const isBio = Math.random() > 0.5;
+
+  setTimeout(() => {
+
+    if (isBio) {
+      result.textContent = "Biodegradable Waste Detected";
+      result.className = "status bio";
+
+      alertMsg.textContent = "Alert: Bio Waste Identified!";
+      alertMsg.className = "status bio";
+
+      bioFill.style.width = "80%";
+
+      trayStatus.textContent = "Moved to Bio Bin";
+
+    } else {
+      result.textContent = "Non-Biodegradable Waste Detected";
+      result.className = "status nonbio";
+
+      alertMsg.textContent = "Alert: Non-Bio Waste Identified!";
+      alertMsg.className = "status nonbio";
+
+      nonBioFill.style.width = "80%";
+
+      trayStatus.textContent = "Moved to Non-Bio Bin";
+    }
+
+  }, 800);
+}
+</script>
+
+</body>
+</html>
